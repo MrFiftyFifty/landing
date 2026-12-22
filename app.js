@@ -87,6 +87,18 @@ function formatHours(value) {
   return value.toFixed(1).replace(".", ",");
 }
 
+function usefulHoursLabel(value) {
+  const n = Math.abs(Math.round(value));
+  const mod100 = n % 100;
+  const mod10 = n % 10;
+  let word = "часов";
+  if (mod100 < 11 || mod100 > 14) {
+    if (mod10 === 1) word = "час";
+    else if (mod10 >= 2 && mod10 <= 4) word = "часа";
+  }
+  return `${n} полезных ${word}`;
+}
+
 function staffingStatus(managers) {
   const available = managers * DATA.staffing.hoursPerManager;
   if (available < DATA.staffing.usefulHours) return { key: "deficit", label: "дефицит" };
@@ -126,15 +138,16 @@ function renderPeriodSwitch() {
 
 function renderFlow() {
   const maxWarm = Math.max(...DATA.periods.map((period) => period.warm));
+  const maxHot = Math.max(...DATA.periods.map((period) => period.hot));
   document.getElementById("flow-chart").innerHTML = DATA.periods
     .map((period) => {
       const warmHeight = Math.round((period.warm / maxWarm) * 160);
-      const hotHeight = Math.round((period.hot / maxWarm) * 160);
+      const hotHeight = Math.round((period.hot / maxHot) * 160);
       const active = period.id === state.periodId ? "is-active" : "";
       return `<div class="bar-col">
         <div class="bar-pair">
           <div class="bar ${active}" style="height:${warmHeight}px" title="Тёплые: ${period.warm}"></div>
-          <div class="bar hot ${active}" style="height:${Math.max(hotHeight, 8)}px" title="Горячие: ${period.hot}"></div>
+          <div class="bar hot ${active}" style="height:${hotHeight}px" title="Горячие: ${period.hot}"></div>
         </div>
         <strong>${period.warm} / ${period.hot}</strong>
         <span>${period.label}</span>
@@ -201,8 +214,8 @@ function renderFunnel() {
 
 function renderStaff() {
   const items = [
-    { value: String(DATA.staffing.shiftNeed), label: "менеджеров в смене: ceil(48 / 7) = 7" },
-    { value: String(DATA.staffing.staff52), label: "базовый штат на 5/2: ceil(7 × 7 / 5) = 10" },
+    { value: String(DATA.staffing.shiftNeed), label: "менеджеров в смене: 48 часов работы и 7 часов на человека" },
+    { value: String(DATA.staffing.staff52), label: "человек в базовом штате на графике 5/2" },
     { value: String(DATA.staffing.staffReserve), label: "штат с резервом на отпуска, болезни и пики" },
   ];
   document.getElementById("staff-grid").innerHTML = items
@@ -222,7 +235,7 @@ function renderLoad() {
   document.getElementById("shift-slider").value = String(managers);
   document.getElementById("load-card").innerHTML = `
     <strong class="status-${status.key}">${status.label}</strong>
-    <span>Доступно ${available} полезных часов при потребности ${DATA.staffing.usefulHours}. Нагрузка на человека: ${formatHours(load)} ч.</span>
+    <span>Доступно ${usefulHoursLabel(available)} при потребности ${DATA.staffing.usefulHours}. Нагрузка на человека: ${formatHours(load)} ч.</span>
   `;
 }
 

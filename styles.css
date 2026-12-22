@@ -111,6 +111,37 @@ h2 { font-size: 22px; }
   color: #fff;
 }
 
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.swatch.warm { background: var(--accent); }
+.swatch.hot { background: var(--good); }
+
+.chart-note {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .chart {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -149,19 +180,25 @@ h2 { font-size: 22px; }
 .funnel-fill { height: 100%; background: var(--accent); }
 
 .slider-label { display: block; margin: 16px 0 8px; }
-input[type="range"] { width: 100%; }
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  height: 28px;
+}
+
+#team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .status-deficit { color: var(--bad); }
 .status-balance { color: var(--warn); }
 .status-reserve { color: var(--good); }
 
 @media (max-width: 800px) {
-  .kpi-grid, .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-grid, .stat-grid, #team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 400px) {
   .page { width: calc(100% - 16px); margin-top: 12px; }
   .block { padding: 16px; border-radius: 16px; }
-  .kpi-grid, .stat-grid, .chart { grid-template-columns: 1fr; }
+  .kpi-grid, .stat-grid, #team-grid, .chart { grid-template-columns: 1fr; }
   .funnel-step { flex-direction: column; align-items: flex-start; }
 }
