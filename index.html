@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NovaSkill: решение о собственном отделе продаж</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="block" id="block-decision">
+        <p class="kicker" id="page-kicker">NovaSkill</p>
+        <h1>Свой отдел продаж: решение и штат</h1>
+        <p class="lead" id="decision-lead"></p>
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <button type="button" class="btn" id="btn-recommendation">Показать рекомендацию</button>
+      </section>
+
+      <section class="block" id="block-flow">
+        <div class="block-head">
+          <h2>Динамика потока</h2>
+          <div class="switch" id="period-switch" role="tablist" aria-label="Период"></div>
+        </div>
+        <div id="flow-chart" class="chart"></div>
+      </section>
+
+      <section class="block" id="block-timing">
+        <h2>Когда приходит поток</h2>
+        <div class="stat-grid" id="timing-grid"></div>
+      </section>
+
+      <section class="block" id="block-team">
+        <h2>Текущая команда и скорость обработки</h2>
+        <div class="stat-grid" id="team-grid"></div>
+      </section>
+
+      <section class="block" id="block-funnel">
+        <div class="block-head">
+          <h2>Воронка</h2>
+          <div class="switch" id="funnel-switch" role="tablist" aria-label="Тип воронки"></div>
+        </div>
+        <div id="funnel-view" class="funnel"></div>
+      </section>
+
+      <section class="block" id="block-staff">
+        <h2>Собственный штат</h2>
+        <div class="stat-grid" id="staff-grid"></div>
+        <p class="formula" id="staff-formula"></p>
+        <label class="slider-label" for="shift-slider">Менеджеров в смене: <strong id="shift-value"></strong></label>
+        <input id="shift-slider" type="range" step="1" />
+        <div class="load-card" id="load-card"></div>
+      </section>
+
+      <section class="block" id="block-recommendation" hidden>
+        <h2>Рекомендация</h2>
+        <div id="recommendation-body"></div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
