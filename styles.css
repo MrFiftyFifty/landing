@@ -155,23 +155,36 @@ h2 { font-size: 22px; }
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: 8px;
-  min-height: 168px;
+  gap: 10px;
+  min-height: 188px;
   margin-bottom: 8px;
 }
+.bar-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.bar-stack strong { font-size: 14px; }
 .bar {
   width: 36px;
-  border-radius: 10px 10px 4px 4px;
-  background: #d7c4ae;
+  border-radius: 4px 4px 2px 2px;
+  background: var(--accent);
+  opacity: 0.38;
 }
-.bar.is-active { background: var(--accent); }
-.bar.hot { background: #7d8f6a; }
-.bar.hot.is-active { background: var(--good); }
+.bar.hot { background: var(--good); }
+.bar.is-active { opacity: 1; }
 
 .funnel { display: grid; gap: 10px; }
-.funnel-step { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.funnel-step {
+  display: grid;
+  grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
 .funnel-track {
-  flex: 1;
+  width: 100%;
   height: 10px;
   background: #e7dccb;
   border-radius: 999px;
@@ -187,6 +200,7 @@ input[type="range"] {
 }
 
 #team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#staff-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .status-deficit { color: var(--bad); }
 .status-balance { color: var(--warn); }
@@ -194,11 +208,13 @@ input[type="range"] {
 
 @media (max-width: 800px) {
   .kpi-grid, .stat-grid, #team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #staff-grid { grid-template-columns: 1fr; }
+  .funnel-step { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 400px) {
   .page { width: calc(100% - 16px); margin-top: 12px; }
   .block { padding: 16px; border-radius: 16px; }
-  .kpi-grid, .stat-grid, #team-grid, .chart { grid-template-columns: 1fr; }
-  .funnel-step { flex-direction: column; align-items: flex-start; }
+  .kpi-grid, .stat-grid, #team-grid, #staff-grid, .chart { grid-template-columns: 1fr; }
+  .funnel-step { grid-template-columns: 1fr; }
 }

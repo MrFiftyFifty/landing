@@ -3,4 +3,9 @@
 novaskill-landing.zip
 .agents/
 .grok/
+.env
+.env.*
+*.token
+telegram-token.txt
+apps-script/.clasp.json
 

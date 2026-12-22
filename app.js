@@ -101,9 +101,9 @@ function usefulHoursLabel(value) {
 
 function staffingStatus(managers) {
   const available = managers * DATA.staffing.hoursPerManager;
-  if (available < DATA.staffing.usefulHours) return { key: "deficit", label: "дефицит" };
-  if (available < 56) return { key: "balance", label: "баланс" };
-  return { key: "reserve", label: "резерв" };
+  if (available < DATA.staffing.usefulHours) return { key: "deficit", label: "Дефицит" };
+  if (available < 56) return { key: "balance", label: "Баланс" };
+  return { key: "reserve", label: "Резерв" };
 }
 
 function renderKicker() {
@@ -137,19 +137,23 @@ function renderPeriodSwitch() {
 }
 
 function renderFlow() {
-  const maxWarm = Math.max(...DATA.periods.map((period) => period.warm));
-  const maxHot = Math.max(...DATA.periods.map((period) => period.hot));
+  const maxValue = Math.max(...DATA.periods.flatMap((period) => [period.warm, period.hot]));
   document.getElementById("flow-chart").innerHTML = DATA.periods
     .map((period) => {
-      const warmHeight = Math.round((period.warm / maxWarm) * 160);
-      const hotHeight = Math.round((period.hot / maxHot) * 160);
+      const warmHeight = Math.max(Math.round((period.warm / maxValue) * 160), 8);
+      const hotHeight = Math.max(Math.round((period.hot / maxValue) * 160), 8);
       const active = period.id === state.periodId ? "is-active" : "";
       return `<div class="bar-col">
         <div class="bar-pair">
-          <div class="bar ${active}" style="height:${warmHeight}px" title="Тёплые: ${period.warm}"></div>
-          <div class="bar hot ${active}" style="height:${hotHeight}px" title="Горячие: ${period.hot}"></div>
+          <div class="bar-stack">
+            <strong>${period.warm}</strong>
+            <div class="bar ${active}" style="height:${warmHeight}px" title="Тёплые: ${period.warm}"></div>
+          </div>
+          <div class="bar-stack">
+            <strong>${period.hot}</strong>
+            <div class="bar hot ${active}" style="height:${hotHeight}px" title="Горячие: ${period.hot}"></div>
+          </div>
         </div>
-        <strong>${period.warm} / ${period.hot}</strong>
         <span>${period.label}</span>
       </div>`;
     })
@@ -235,7 +239,7 @@ function renderLoad() {
   document.getElementById("shift-slider").value = String(managers);
   document.getElementById("load-card").innerHTML = `
     <strong class="status-${status.key}">${status.label}</strong>
-    <span>Доступно ${usefulHoursLabel(available)} при потребности ${DATA.staffing.usefulHours}. Нагрузка на человека: ${formatHours(load)} ч.</span>
+    <span>Доступно ${usefulHoursLabel(available)} при потребности ${DATA.staffing.usefulHours} часов. Нагрузка на человека: ${formatHours(load)} ч.</span>
   `;
 }
 
